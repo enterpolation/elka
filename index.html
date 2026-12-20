@@ -20,9 +20,9 @@
 .flying{position:fixed!important;z-index:1000;pointer-events:none;transition:transform .52s cubic-bezier(.22,.75,.28,1),opacity .5s;transform-origin:center;max-width:none!important}
 .foot{color:#8ba5b8;text-align:center;font-size:12px;margin:0;padding-top:2px}
 @media(min-height:850px){.scene{height:clamp(470px,55vh,650px)}}
-@media(max-width:900px){.app{padding:12px}.team{grid-template-columns:120px 1fr 45px;gap:6px;padding:8px 7px}.balls{gap:1px}.ball{width:min(100%,32px)}.scene{height:clamp(360px,50vh,540px)}}
-@media(max-width:650px){.app{padding:8px;gap:8px}.top{align-items:center}.logo{width:34px;height:34px;border-radius:10px;font-size:19px}.brand{gap:7px}.brand p{display:none}.actions{gap:5px}.ctrl{padding:9px;font-size:12px}.reset{font-size:17px;padding:7px 9px}.scene{height:clamp(335px,44vh,490px);border-radius:14px}.tray{padding:8px;border-radius:13px}.team{grid-template-columns:1fr auto;gap:6px}.team-name{grid-column:1}.balls{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(20,minmax(0,1fr));gap:1px}.count{grid-column:2;grid-row:1}.team input{width:min(200px,100%);padding:5px}.tray-top span{display:none}.scene-info{top:10px;left:10px;font-size:11px;padding:5px 8px}.scene-info strong{font-size:13px}.result{top:10px;right:10px;max-width:54%;padding:8px 10px}.result small{font-size:10px}}
-@media(max-width:440px){.balls{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}.slot{max-height:36px}.scene{height:350px}.tray-top h2{font-size:14px}.brand h1{font-size:17px}.logo{display:none}}
+
+
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 body{background:radial-gradient(ellipse at 50% 10%,#16354b,#071523 78%)}
@@ -32,12 +32,12 @@ body{background:radial-gradient(ellipse at 50% 10%,#16354b,#071523 78%)}
 .orb{display:grid;place-items:center;color:#fff7dc;font-family:Georgia,serif;text-shadow:0 1px 3px #0006;font-size:clamp(11px,1.35vw,20px);line-height:1}
 .ball .orb{box-shadow:inset 1px 1px 2px #fff8,inset -2px -3px 5px #0006,0 3px 5px #0007}
 .tree-balls .orb{font-size:10px}.team{background:linear-gradient(95deg,color-mix(in srgb,var(--h) 10%,#0e2030),#0e2030 40%)}.team input{background:#ffffff0c}
-@media(max-width:550px){.top{flex-wrap:wrap}.actions{margin-left:auto}.reset{font-size:12px;padding:9px}.orb{font-size:10px}}
-body{background:#0b141b}.app{max-width:1560px;gap:10px;padding:12px 18px}.brand h1{font:normal clamp(22px,2.2vw,34px) Georgia,serif}.logo,.brand p{display:none}.scene{height:clamp(380px,56vh,850px);min-height: min(49vw,760px);touch-action:none;cursor:grab;border-radius:16px}.scene:active{cursor:grabbing}#zoom{position:absolute;right:14px;bottom:14px;background:#071421aa;backdrop-filter:blur(14px);z-index:9}.tray{background:#101c24}.team{background:#0c161f;padding:5px 10px}.slot{max-height:47px}.ball{max-width:45px;width:100%;aspect-ratio:146/164}.ball:before{display:none}.ball canvas{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px #0009)}.tree-balls .ball{animation:none;max-width:none;filter:drop-shadow(3px 5px 3px #000a)}.tree-balls .ball:after{content:"";position:absolute;left:49%;top:-17%;width:1px;height:21%;background:#cda875b0}.tree-balls .ball:hover{filter:brightness(1.24)}.tree-balls .ball canvas{filter:none}.slot .ball:hover:not(:disabled){transform:scale(1.9);z-index:12}.star-shape:after{background:repeating-conic-gradient(from 0deg,#fff8 0deg 36deg,#0001 36deg 72deg)}.star-shape{filter:brightness(1.3)}@media(max-width:680px){.app{padding:7px}.top{flex-wrap:wrap}.scene{height:clamp(320px,88vw,510px)}.actions{margin-left:auto}.team{padding:6px}.balls{grid-template-columns:repeat(10,1fr)}}
+
+body{background:#0b141b}.app{max-width:1560px;gap:10px;padding:12px 18px}.brand h1{font:normal clamp(22px,2.2vw,34px) Georgia,serif}.logo,.brand p{display:none}.scene{height:clamp(380px,56vh,850px);min-height: min(49vw,760px);touch-action:none;cursor:grab;border-radius:16px}.scene:active{cursor:grabbing}#zoom{position:absolute;right:14px;bottom:14px;background:#071421aa;backdrop-filter:blur(14px);z-index:9}.tray{background:#101c24}.team{background:#0c161f;padding:5px 10px}.slot{max-height:47px}.ball{max-width:45px;width:100%;aspect-ratio:146/164}.ball:before{display:none}.ball canvas{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px #0009)}.tree-balls .ball{animation:none;max-width:none;filter:drop-shadow(3px 5px 3px #000a)}.tree-balls .ball:after{content:"";position:absolute;left:49%;top:-17%;width:1px;height:21%;background:#cda875b0}.tree-balls .ball:hover{filter:brightness(1.24)}.tree-balls .ball canvas{filter:none}.slot .ball:hover:not(:disabled){transform:scale(1.9);z-index:12}.star-shape:after{background:repeating-conic-gradient(from 0deg,#fff8 0deg 36deg,#0001 36deg 72deg)}.star-shape{filter:brightness(1.3)}
 #gem{width:100%;height:100%;display:block}#star.visible{animation:lit 3s ease-in-out infinite alternate}#star:before{content:"";position:absolute;inset:-36%;z-index:-1;background:radial-gradient(circle,var(--glow),transparent 66%);opacity:.34}#star:after{content:"";position:absolute;inset:35%;background:radial-gradient(white,#fff1ae55 28%,transparent 69%);mix-blend-mode:screen}@keyframes lit{from{filter:drop-shadow(0 0 4px var(--glow))}to{filter:drop-shadow(0 0 9px var(--glow)) brightness(1.12)}}
 /* всё на одном экране, без прокрутки (для встраивания в iframe) */
-html,body{height:100%;overflow:hidden}.app{height:100dvh;min-height:0}.scene{flex:1 1 0;height:auto;min-height:180px}.tray{flex:none;max-height:48%;overflow:auto}.foot{flex:none}
-@media(min-aspect-ratio:1/1){.app{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr) auto}.top,.foot{grid-column:1/-1}.scene{min-height:0}.tray{max-height:none;overflow:auto}.team{grid-template-columns:1fr auto;gap:4px}.team-name{grid-column:1}.balls{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}.count{grid-column:2;grid-row:1}}</style>
+html,body{height:100%;overflow:hidden}.app{max-width:none;margin:0;min-height:0;transform-origin:0 0}.scene{flex:1 1 0;height:auto;min-height:180px}.tray{flex:none;max-height:48%;overflow:auto}.foot{flex:none}
+@media(min-aspect-ratio:1/1){.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr) auto}.top,.foot{grid-column:1/-1}.scene{min-height:0}.tray{max-height:none;overflow:auto}.team{grid-template-columns:1fr auto;gap:4px}.team-name{grid-column:1}.balls{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}.count{grid-column:2;grid-row:1}}</style>
 </head>
 <body>
 <main class="app">
@@ -51,6 +51,7 @@ html,body{height:100%;overflow:hidden}.app{height:100dvh;min-height:0}.scene{fle
 <div id="toast" hidden role="status"><span id="msg"></span> <button id="undo">Отменить</button></div></main>
 <script>
 'use strict';
+let K=1;function fit(){const a=document.querySelector('.app');K=Math.min(innerWidth/1000,innerHeight/760);a.style.width=innerWidth/K+'px';a.style.height=innerHeight/K+'px';a.style.transform='scale('+K+')'}fit();addEventListener('resize',fit);
 const $=id=>document.getElementById(id), scene=$('scene'), landscape=$('landscape'), snow=$('snow'), fireworks=$('fireworks');
 const COLORS=[
  ['Красный','#ef4655','#ff9c9a','#831c32'],['Синий','#388ff3','#9ccaff','#123a93'],['Золотой','#edb43c','#fff0a0','#99631a'],['Фиолетовый','#a775f0','#dac0ff','#502f92'],['Розовый','#f267b0','#ffc5df','#982455'],['Бирюзовый','#22c9c2','#a2f9e8','#126b75'],['Оранжевый','#f5823c','#ffbc85','#a9431a'],['Серебряный','#bfcbdc','#f1f7fd','#5d718f']
@@ -112,12 +113,12 @@ function renderTree(){
 function view(z=1){zoom=z;dy=pan=tilt=0;$('zoom').textContent=zoom===1?'Приблизить':'Вся ёлка';drawLandscape();renderTree()}
 $('zoom').onclick=()=>view(zoom===1?1.85:1)
 scene.onpointerdown=e=>{if(e.target.closest('button'))return;drag=[e.clientX,e.clientY,pan,dy];scene.setPointerCapture(e.pointerId)}
-scene.onpointermove=e=>{if(!drag)return;const bound=(x,m)=>Math.min(m,Math.max(-m,x));pan=bound(drag[2]+e.clientX-drag[0],geo.w*(zoom===1?.065:.5));dy=bound(drag[3]+e.clientY-drag[1],Math.max(0,(887*geo.scale-geo.h)/2));tilt=pan/geo.w*.24;drawLandscape();renderTree()}
+scene.onpointermove=e=>{if(!drag)return;const bound=(x,m)=>Math.min(m,Math.max(-m,x));pan=bound(drag[2]+(e.clientX-drag[0])/K,geo.w*(zoom===1?.065:.5));dy=bound(drag[3]+(e.clientY-drag[1])/K,Math.max(0,(887*geo.scale-geo.h)/2));tilt=pan/geo.w*.24;drawLandscape();renderTree()}
 scene.onlostpointercapture=scene.onpointerup=scene.onpointercancel=()=>drag=null
 let geo={w:0,h:0,scale:1,cx:0,oy:0}, snowflakes=[], particles=[], lastBurst=0, start=performance.now();
 function canvasSize(cv,w,h){const dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(w*dpr));cv.height=Math.max(1,Math.round(h*dpr));const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return ctx}
 function resize(){
- const r=scene.getBoundingClientRect();geo.w=r.width;geo.h=r.height;geo.scale=Math.min(r.height/590,r.width/500);geo.cx=r.width/2;geo.oy=(r.height-geo.scale*570)*.5;
+ const r={width:scene.clientWidth,height:scene.clientHeight};geo.w=r.width;geo.h=r.height;geo.scale=Math.min(r.height/590,r.width/500);geo.cx=r.width/2;geo.oy=(r.height-geo.scale*570)*.5;
  drawLandscape();canvasSize(snow,r.width,r.height);canvasSize(fireworks,r.width,r.height);renderTree();snowflakes=Array.from({length:Math.min(105,Math.floor(r.width/8))},()=>({x:Math.random()*r.width,y:Math.random()*r.height,s:Math.random()*2+.5,v:Math.random()*23+9,drift:Math.random()*1.5+.5,phase:Math.random()*6.28}));
 }
 function renderRows(){
@@ -166,8 +167,8 @@ function addBall(t,j,b){
  const rect=b.getBoundingClientRect();if(zoom!==1)view();t.used.push(j);state.decorations.push({color:t.color,index:j,pos});persist();renderRows();updateUI();
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced){renderTree();return}
  const f=makeBall(t.color,j);f.classList.add('flying');f.style.width=rect.width+'px';f.style.left=rect.left+'px';f.style.top=rect.top+'px';document.body.append(f);
- const dest=spot(points[pos]),sr=scene.getBoundingClientRect(),dx=sr.left+dest.x-(rect.left+rect.width/2),dy=sr.top+dest.y-(rect.top+rect.height/2);
- requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform='translate('+dx+'px,'+dy+'px) scale('+Math.max(14,Math.min(31,geo.scale*57))/Math.max(1,rect.width)+')';}));
+ const dest=spot(points[pos]),sr=scene.getBoundingClientRect(),dx=sr.left+dest.x*K-(rect.left+rect.width/2),dy=sr.top+dest.y*K-(rect.top+rect.height/2);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform='translate('+dx+'px,'+dy+'px) scale('+Math.max(14,Math.min(31,geo.scale*57))*K/Math.max(1,rect.width)+')';}));
  setTimeout(()=>{f.remove();renderTree()},535);
 }
 function removeBall(color,index){if(state.finished)return;let t=state.teams.find(t=>t.color===color);if(!t)return;t.used=t.used.filter(i=>i!==index);state.decorations=state.decorations.filter(d=>d.color!==color||d.index!==index);refresh()}
