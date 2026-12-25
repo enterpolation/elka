@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "elka": {
+      ".read": true,
+      ".write": true,
+      "finished": { ".validate": "newData.isBoolean()" },
+      "teams": {
+        "$team": { ".validate": "$team.matches(/^c[0-7]$/) && newData.isString() && newData.val().length <= 40" }
+      },
+      "balls": {
+        "$ball": { ".validate": "$ball.matches(/^c[0-7]_1?[0-9]$/) && newData.isNumber() && newData.val() >= 0 && newData.val() < 1000" }
+      },
+      "$other": { ".validate": false }
+    }
+  }
+}

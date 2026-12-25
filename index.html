@@ -56,9 +56,11 @@ const COLORS=[
  ['Красный','#ff3b46','#ff8d8a','#b3122f'],['Синий','#1f8fff','#7cc6ff','#0f4fb8'],['Золотой','#ffc81f','#ffec85','#b87400'],['Фиолетовый','#9b5cff','#cfa8ff','#5a25b8'],['Розовый','#ff5fb8','#ffb3dc','#c01c78'],['Бирюзовый','#12d0c2','#90f7e6','#077a80'],['Оранжевый','#ff8420','#ffc07a','#bd4a00'],['Серебряный','#d3e2f2','#ffffff','#5f7da3']
 ];
 const KEY='elka-photo-1';
+// адрес Firebase Realtime Database без «/» в конце; пусто — ёлка хранится только в этом браузере
+const DB='';
 let state={teams:[0,1,2,3].map(color=>({color,name:'',used:[]})),decorations:[],finished:false};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.teams)&&s.teams.length&&Array.isArray(s.decorations))state=s;}catch{}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
+if(!DB)try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.teams)&&s.teams.length&&Array.isArray(s.decorations))state=s;}catch{}
+function persist(){if(DB)return push();try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
 const teamName=t=>t.name.trim()||COLORS[t.color][0]+' ряд';
 function colorStyle(el,color){let c=COLORS[color];el.style.setProperty('--h',c[1]);el.style.setProperty('--light',c[2]);el.style.setProperty('--dark',c[3]);}
 function seeded(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -169,13 +171,54 @@ function renderRows(){
  const best=Math.max(...state.teams.map(t=>t.used.length));
  state.teams.forEach((t,i)=>{
   const row=document.createElement('div');row.className='team'+(state.finished&&t.used.length===best?' winner':'');colorStyle(row,t.color);
-  const name=document.createElement('div');name.className='team-name';const dot=document.createElement('span');dot.className='dot';name.append(dot);const input=document.createElement('input');input.placeholder='Имя участника';input.value=t.name;input.maxLength=40;input.disabled=state.finished;input.setAttribute('aria-label','Имя: '+COLORS[t.color][0]+' ряд');input.addEventListener('input',()=>{t.name=input.value;persist()});name.append(input);
+  const name=document.createElement('div');name.className='team-name';const dot=document.createElement('span');dot.className='dot';name.append(dot);const input=document.createElement('input');input.placeholder='Имя участника';input.value=t.name;input.maxLength=40;input.dataset.color=t.color;input.disabled=state.finished;input.setAttribute('aria-label','Имя: '+COLORS[t.color][0]+' ряд');for(const type of DB?['change','blur']:['input'])input.addEventListener(type,()=>{if(t.name!==input.value){t.name=input.value;persist()}});name.append(input);
   if(state.teams.length>1&&!t.used.length&&!state.finished){const rm=document.createElement('button');rm.className='team-remove';rm.textContent='×';rm.title='Удалить пустой ряд';rm.setAttribute('aria-label','Удалить '+teamName(t));rm.onclick=()=>{state.teams.splice(i,1);refresh()};name.append(rm)}
   const balls=document.createElement('div');balls.className='balls';
   for(let j=0;j<20;j++){const slot=document.createElement('div');slot.className='slot';const used=t.used.includes(j),b=makeBall(t.color,j,used);b.disabled=state.finished||used;b.title=used?'Уже на ёлке':'Повесить шарик '+(j+1);b.setAttribute('aria-label','Шарик '+(j+1)+', '+COLORS[t.color][0]+' ряд');b.onclick=()=>addBall(t,j,b);slot.append(b);balls.append(slot)}
   const count=document.createElement('div');count.className='count';count.innerHTML='<strong>'+t.used.length+'</strong> / 20';row.append(name,balls,count);rows.append(row);
  });
 }
+// общая ёлка: known — плоская копия базы вида {'balls/c0_3':12,'teams/c0':'Аня',finished:false}
+let known={},queue=Promise.resolve(),inbox=[],pressed=false,source;
+function flat(){const f={finished:state.finished};for(const t of state.teams)f['teams/c'+t.color]=t.name;for(const d of state.decorations)f['balls/c'+d.color+'_'+d.index]=d.pos;return f}
+function push(){
+ const now=flat(),diff={};
+ for(const k in now)if(now[k]!==known[k])diff[k]=now[k];
+ for(const k in known)if(!(k in now))diff[k]=null;
+ known=now;if(!Object.keys(diff).length)return;
+ queue=queue.then(()=>fetch(DB+'/elka.json?print=silent',{method:'PATCH',body:JSON.stringify(diff)})).then(r=>{if(!r.ok)throw r.status}).catch(()=>{offline();setTimeout(listen,2000)});
+}
+function setPath(path,data){
+ path=path.replace(/^\/+|\/$/g,'');
+ for(const k in known)if(!path||k===path||k.startsWith(path+'/'))delete known[k];
+ if(data!==null&&typeof data==='object')for(const k in data)setPath((path?path+'/':'')+k,data[k]);else if(data!==null)known[path]=data;
+}
+function receive(){
+ if(pressed||!inbox.length)return; // перерисовка между нажатием и отпусканием съела бы клик
+ const before=JSON.stringify(flat()),locked=document.querySelector('.app').inert;
+ for(const {type,path,data} of inbox.splice(0)){if(type==='put')setPath(path,data);else for(const k in data)setPath(path+'/'+k,data[k])}
+ if(locked){document.querySelector('.app').inert=false;dismiss()}
+ const next={teams:[],decorations:[],finished:known.finished===true},taken=new Set(),team=c=>{let t=next.teams.find(t=>t.color===c);if(!t)next.teams.push(t={color:c,name:'',used:[]});return t};
+ for(const k of Object.keys(known).sort()){
+  let m=k.match(/^teams\/c([0-7])$/);if(m)team(+m[1]).name=String(known[k]);
+  m=k.match(/^balls\/c([0-7])_(1?\d)$/);if(!m)continue;
+  let pos=known[k];if(!points[pos]||taken.has(pos))pos=points.findIndex((p,i)=>!taken.has(i)); // двое повесили в одно место
+  taken.add(pos);team(+m[1]).used.push(+m[2]);next.decorations.push({color:+m[1],index:+m[2],pos});
+ }
+ if(!next.teams.length)[0,1,2,3].forEach(team);
+ next.teams.sort((a,b)=>a.color-b.color);
+ const old=state;state=next;if(JSON.stringify(flat())===before&&!locked){state=old;return}
+ const el=document.activeElement,color=el.dataset?.color,at=el.selectionStart,typed=el.value;refresh();
+ if(color){const i=document.querySelector('input[data-color="'+color+'"]');if(i){i.value=typed;i.focus();i.setSelectionRange(at,at)}}
+}
+function offline(){document.querySelector('.app').inert=true;clearTimeout(noticeTimer);$('msg').textContent='Подключаемся к общей ёлке…';$('undo').hidden=true;$('toast').hidden=false}
+function listen(){
+ source?.close();inbox=[];source=new EventSource(DB+'/elka.json');source.onerror=offline;
+ source.addEventListener('cancel',offline);
+ for(const type of['put','patch'])source.addEventListener(type,e=>{inbox.push({type,...JSON.parse(e.data)});receive()});
+}
+addEventListener('pointerdown',()=>pressed=true,true);
+for(const type of['pointerup','pointercancel'])addEventListener(type,()=>{pressed=false;setTimeout(receive)},true);
 function refresh(){persist();renderRows();renderTree();updateUI()}
 
 function paintGem(win){
@@ -226,7 +269,7 @@ function animate(now){let dt=Math.min(.05,(now-prev)/1000);prev=now;const w=geo.
  }
  requestAnimationFrame(animate);
 }
-bg.src='data:image/svg+xml,'+encodeURIComponent(sceneSVG());bg.decode().then(()=>{new ResizeObserver(resize).observe(scene);resize();refresh();requestAnimationFrame(animate)})
+bg.src='data:image/svg+xml,'+encodeURIComponent(sceneSVG());bg.decode().then(()=>{new ResizeObserver(resize).observe(scene);resize();if(DB){renderRows();updateUI();offline();listen()}else refresh();requestAnimationFrame(animate)})
 </script>
 </body>
 </html>
