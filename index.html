@@ -57,7 +57,7 @@ const COLORS=[
 ];
 const KEY='elka-photo-1';
 // адрес Firebase Realtime Database без «/» в конце; пусто — ёлка хранится только в этом браузере
-const DB='';
+const DB='https://elka-c8bc4-default-rtdb.europe-west1.firebasedatabase.app';
 let state={teams:[0,1,2,3].map(color=>({color,name:'',used:[]})),decorations:[],finished:false};
 if(!DB)try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.teams)&&s.teams.length&&Array.isArray(s.decorations))state=s;}catch{}
 function persist(){if(DB)return push();try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
